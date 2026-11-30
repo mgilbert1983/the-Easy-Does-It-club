@@ -2,7 +2,7 @@
 
 Official store site for remastered gatefold vinyl (with lyric & photo books), first-ever cassettes, CDs, and print-on-demand merch (t-shirts, stickers, posters).
 
-Built from the Paws n' Play site's layout: same splash screen, sticky header and menu, ticker, parallax banners, scroll reveal, legal bar and contact form. The dog-café features (booking, waivers, accounts, admin, database) were removed.
+Built from the Paws n' Play site's layout: same sticky header and menu, ticker, parallax banners, scroll reveal, legal bar and contact form. The dog-café features (booking, waivers, accounts, admin, database) were removed.
 
 This is a separate repository. Nothing here is connected to the Paws n' Play site or its domain.
 

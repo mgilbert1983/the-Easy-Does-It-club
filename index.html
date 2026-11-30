@@ -726,72 +726,6 @@ footer small {
 }
 
 /* =========================================================
-   SPLASH
-========================================================= */
-#splash {
-  background-color: var(--paper);
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 22px;
-  z-index: 9999;
-  transition: transform 0.7s ease-in-out;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-#splash.is-leaving { transform: translateY(-100%); }
-
-#splash img {
-  width: 200px;
-  max-width: 65vw;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  opacity: 0;
-  transform-origin: center;
-  animation: splash-logo-bounce 1.35s cubic-bezier(0.2, 0.75, 0.25, 1) 0.15s forwards;
-}
-
-#splash .splash-enter {
-  margin: 0;
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: clamp(16px, 2.5vw, 21px);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  opacity: 0;
-  transform: translateY(8px);
-  animation: splash-text-fade 0.65s ease 1.45s forwards;
-  user-select: none;
-}
-
-@keyframes splash-logo-bounce {
-  0%   { opacity: 0; transform: translateY(-24px) scale(0.4); }
-  62%  { opacity: 1; transform: translateY(0) scale(0.96); }
-  78%  { opacity: 1; transform: translateY(-5px) scale(1.025); }
-  90%  { opacity: 1; transform: translateY(0) scale(0.99); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes splash-text-fade {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #splash img,
-  #splash .splash-enter {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-  #splash { transition: none; }
-}
-
-/* =========================================================
    TABLES
 ========================================================= */
 .table-container {
@@ -1208,19 +1142,12 @@ figure.photo-box { margin: 0; }
 
 </style>
 <link rel="stylesheet" href="mobile_css.css">
-<noscript><style>#splash { display: none; } #mainContent[hidden] { display: block; }</style></noscript>
 </head>
 
 <body>
 
-<!-- SPLASH -->
-<div id="splash" role="button" tabindex="0" aria-label="Click to enter the Easy Does It club">
-  <img src="images/splash-logo.jpg" alt="The Easy Does It club logo" fetchpriority="high">
-  <p class="splash-enter">Click to Enter</p>
-</div>
-
 <!-- MAIN -->
-<div id="mainContent" hidden>
+<div id="mainContent">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -1537,49 +1464,12 @@ var EMAIL = "mgilbert1983@gmail.com";
   var main = document.getElementById('main');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------- Splash ----------
-     The page is revealed straight away and the splash slides off the top,
-     so there is no blank frame. Skipped only when the link already
-     points at a section (#merch etc.). */
-  var splash = document.getElementById('splash');
-  var content = document.getElementById('mainContent');
-  var SEEN = 'edicSplashSeen';
-
-  function jumpToHash() {
-    if (!location.hash || location.hash.length < 2) return;
+  /* ---------- Open at a section if the link points at one (#merch etc.) ---------- */
+  if (location.hash.length > 1) {
     try {
       var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (target) target.scrollIntoView({ behavior: 'instant' });
     } catch (e) { /* ignore malformed hashes */ }
-  }
-
-  function enter() {
-    if (!splash || splash.classList.contains('is-leaving')) return;
-    try { sessionStorage.setItem(SEEN, '1'); } catch (e) {}
-    content.hidden = false;
-    splash.classList.add('is-leaving');
-    var done = false;
-    function remove() { if (!done) { done = true; splash.remove(); } }
-    splash.addEventListener('transitionend', remove);
-    setTimeout(remove, reducedMotion.matches ? 0 : 900);
-    if (main) main.focus({ preventScroll: true });
-  }
-
-  /* The splash shows on every visit to the home page. It is skipped only when the link
-     points at a section (#merch, #formats ...). */
-  if (splash) {
-    if (location.hash.length > 1) {
-      content.hidden = false;
-      splash.remove();
-      jumpToHash();
-    } else {
-      splash.addEventListener('click', enter);
-      splash.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); }
-      });
-    }
-  } else {
-    content.hidden = false;
   }
 
   /* ---------- Header menu ---------- */

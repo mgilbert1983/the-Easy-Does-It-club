@@ -11,7 +11,6 @@ PARALLAX BANNERS (wide, 2400px+ recommended)
 BRAND
   logo.jpg                   900x300    header (PNG with transparency works too; update the src)
   og-share.jpg               1200x630   preview image when the link is shared
-  splash-logo.jpg            800x800    the Click to Enter screen
   favicon.jpg                512x512    browser tab icon
 
 ALBUM 01 (featured)
