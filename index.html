@@ -1145,6 +1145,12 @@ table.grooming-table.menu-info tbody tr.menu-sub td {
 .embed-box iframe { width:100%; border:0; min-height:470px; }
 .store-note { position:fixed; left:50%; bottom:64px; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:3000; background:var(--ink); color:var(--white); padding:12px 20px; border-radius:12px; font-weight:600; max-width:90vw; text-align:center; transition:opacity .3s, transform .3s; }
 figure.photo-box { margin: 0; }
+/* Limited-release banner (see SALE WINDOW in the script) */
+.sale-banner { display:none; background:var(--accent); color:#000; text-align:center; font-weight:700; padding:10px 16px; letter-spacing:.02em; }
+.sale-banner.show { display:block; }
+.sale-banner.ended { background:#1a1a1a; color:var(--ink); border-bottom:1px solid var(--line); }
+.is-ended [data-product] { opacity:.45; cursor:not-allowed; }
+
 .store-note.show { opacity:1; transform:translate(-50%,0); }
 
 </style>
@@ -1192,6 +1198,8 @@ figure.photo-box { margin: 0; }
     </div>
   </div>
 </div>
+
+<div class="sale-banner" id="saleBanner" role="status" aria-live="polite"></div>
 
 <main id="main" tabindex="-1">
 
@@ -1464,6 +1472,16 @@ var CHECKOUT = {
   "poster-02":         ""
 };
 var EMAIL = "mgilbert1983@gmail.com";
+
+/* =========================================================
+   SALE WINDOW — the site sells for a limited time.
+   SALE_END: the last day of the sale, as "YYYY-MM-DD" (ends 11:59 pm Pacific).
+   Leave "" to turn the banner and the cut-off off.
+   After that day every buy button is switched off and the banner says
+   the release window has closed. (Turn off the Bandcamp and elasticStage
+   listings too: this page can't do that for you.)
+========================================================= */
+var SALE_END = "";
 (function () {
   'use strict';
 
@@ -1638,12 +1656,35 @@ var EMAIL = "mgilbert1983@gmail.com";
     check();
   })();
 
+  /* ---------- Sale window ---------- */
+  var saleEnded = false;
+  (function () {
+    var banner = document.getElementById('saleBanner');
+    if (!banner || !/^\d{4}-\d{2}-\d{2}$/.test(SALE_END)) return;
+    var end = new Date(SALE_END + 'T23:59:59-08:00');
+    var parts = SALE_END.split('-');
+    var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var nice = MONTHS[+parts[1] - 1] + ' ' + (+parts[2]) + ', ' + parts[0];
+    var msLeft = end - new Date();
+    if (msLeft <= 0) {
+      saleEnded = true;
+      root.classList.add('is-ended');
+      banner.classList.add('ended');
+      banner.textContent = 'This limited release closed on ' + nice + '. Thanks to everyone who picked up a copy.';
+    } else {
+      var days = Math.ceil(msLeft / 86400000);
+      banner.textContent = 'Limited release: available until ' + nice + ' (' + (days === 1 ? 'last day!' : days + ' days left') + ')';
+    }
+    banner.classList.add('show');
+  })();
+
   /* ---------- Store links ---------- */
   (function () {
     var note = document.getElementById('storeNote'), t = null;
     function say(msg) { note.textContent = msg; note.classList.add('show'); clearTimeout(t); t = setTimeout(function () { note.classList.remove('show'); }, 2600); }
     [].slice.call(document.querySelectorAll('[data-product]')).forEach(function (a) {
       var url = CHECKOUT[a.getAttribute('data-product')];
+      if (saleEnded) { a.removeAttribute('target'); a.addEventListener('click', function (e) { e.preventDefault(); say('This limited release has ended.'); }); return; }
       if (url) { a.href = url; }
       else { a.addEventListener('click', function (e) { e.preventDefault(); say('This item is not on sale yet. Check back soon!'); }); }
     });
