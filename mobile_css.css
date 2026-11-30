@@ -1,0 +1,22 @@
+/* mobile_css.css - Easy Does It club phone-only safeguards
+ *
+ * Linked from index.html after the inline styles.
+ * index.html already carries the site's full mobile layout, so this file only adds
+ * rules that cannot clash with it. The earlier version of this file set
+ * "padding: 10px !important" on every section and div, forced all headings, paragraphs,
+ * buttons and SVGs to new styles, and would have overridden the existing design,
+ * so those rules were removed.
+ */
+@media only screen and (max-width: 600px) {
+
+  /* Keep images inside the screen */
+  img {
+    max-width: 100%;
+  }
+
+  /* 16px text in form fields stops iPhones from zooming the page on focus */
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Easy Does It club | Vinyl, Cassettes, CDs &amp; Merch</title>
+<link rel="icon" type="image/jpeg" href="images/favicon.jpg">
+<link rel="apple-touch-icon" href="images/favicon.jpg">
+<meta name="description" content="Remastered gatefold vinyl with lyric and photo books, first-ever cassettes, CDs, t-shirts, stickers and posters.">
+<meta name="theme-color" content="#f3e3c3">
+<meta property="og:title" content="The Easy Does It club">
+<meta property="og:description" content="Remastered gatefold vinyl, cassettes, CDs and merch.">
+<meta property="og:image" content="images/og-share.jpg">
+
+<!-- Flags JS support early so scroll-reveal never hides content when scripts are off -->
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- Faster third-party loading -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+<!-- Fonts and icons -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* =========================================================
+   TOKENS
+   Change brand colours and fonts here.
+========================================================= */
+:root {
+  --ink: #22313f;        /* main text, buttons */
+  --ink-deep: #142029;   /* headings, hover */
+  --accent: #e06d3c;     /* outlines, highlights */
+  --paper: #f3e3c3;      /* coloured bands (was pink) */
+  --white: #fffdf8;
+  --gold: #f2c14e;
+  --font-display: 'Archivo Black', sans-serif;
+  --font-body: 'Archivo', sans-serif;
+  --header-h: 100px;
+}
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+html {
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--white);
+  text-align: justify;
+  text-justify: inter-word;
+  word-break: normal;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+.section h2,
+.subsection h3,
+.paw-header,
+.contact-title {
+  color: var(--ink);
+}
+
+input,
+textarea,
+button {
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+main:focus { outline: none; }
+
+/* =========================================================
+   HEADER
+========================================================= */
+header {
+  background-color: var(--paper);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header img {
+  height: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+header img:hover { transform: scale(1.05); }
+
+.section[id],
+footer[id] { scroll-margin-top: var(--header-h); }
+
+/* Legal bar (bottom, appears on scroll) */
+.legal-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  height: 50px; box-sizing: border-box; padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: var(--paper); box-shadow: 0 -2px 12px rgba(34, 49, 63, 0.15);
+  transform: translateY(100%); visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s linear 0.3s;
+}
+.legal-bar.show { transform: translateY(0); visibility: visible; transition: transform 0.3s ease; }
+.legal-text { margin: 0; font-size: 0.9rem; line-height: 1.2; color: var(--ink-deep); }
+body { padding-bottom: 50px; }
+@media (prefers-reduced-motion: reduce) { .legal-bar, .legal-bar.show { transition: none; } }
+
+.social-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 20px;
+}
+
+.social-container a {
+  font-size: 1.4rem;
+  color: var(--ink);
+  transition: transform 0.3s;
+}
+
+.social-container a:hover { transform: scale(1.2); }
+
+/* Hamburger menu */
+.menu { position: relative; }
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.menu-toggle:hover span { background-color: var(--ink-deep); }
+.menu-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+.menu-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 210px;
+  display: none;
+  flex-direction: column;
+  background-color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  padding: 8px 0;
+  text-align: left;
+}
+
+.menu-panel.open { display: flex; }
+
+.menu-panel a {
+  padding: 12px 22px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-panel a:hover,
+.menu-panel a:focus-visible {
+  background-color: var(--paper);
+  color: var(--ink-deep);
+  outline: none;
+}
+
+/* Account button in the header (sits beside the hamburger menu) */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.account-link:hover,
+.account-link:focus-visible {
+  background-color: var(--ink);
+  color: var(--white);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .header-right { gap: 8px; }
+  .account-link { padding: 9px 11px; }
+  .account-link span { display: none; }
+}
+
+/* =========================================================
+   TICKER
+========================================================= */
+.ticker-tape-container {
+  background: var(--white);
+  padding: 8px 0;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.ticker-content {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  width: max-content;
+  animation: ticker-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.ticker-text {
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.ticker-email {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ticker-email:hover {
+  color: var(--ink-deep);
+  text-decoration: underline;
+}
+
+.ticker-tape:hover .ticker-content { animation-play-state: paused; }
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.parallax {
+  background-image: url("images/hero-banner.jpg");
+  min-height: 50vh;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.parallax-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  position: relative;
+}
+
+.hero-copy {
+  margin: 0;
+  padding: 0 20px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 3.5vw, 58px);
+  color: var(--white);
+  line-height: 1.05;
+  text-shadow:
+    -3px -3px 0 var(--accent),
+     3px -3px 0 var(--accent),
+    -3px  3px 0 var(--accent),
+     3px  3px 0 var(--accent);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-content { animation: none; }
+  html { scroll-behavior: auto; }
+}
+/* "No email app?" helper that appears if the ticker email link opens nothing */
+.mail-help {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 3000;
+  width: min(92vw, 440px);
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  padding: 16px 18px;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.mail-help[hidden] { display: none; }
+.mail-help p { margin: 0 0 10px; max-width: none; text-align: left; }
+.mail-help .mail-help-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mail-help button,
+.mail-help a.mail-help-btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  text-decoration: none;
+  cursor: pointer;
+}
+.mail-help button.alt { background: var(--white); color: var(--ink); }
+
+/* =========================================================
+   PARALLAX BANNERS
+   The image layer is taller than its box when parallax is on
+   (script adds html.parallax-on on larger screens).
+========================================================= */
+.parallax-banner,
+.parallax-section {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+.parallax-banner-image,
+.parallax-section-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.parallax-on .parallax-banner-image,
+.parallax-on .parallax-section-image {
+  inset: -15% 0;
+  will-change: transform;
+}
+
+.parallax-banner-image.main-banner        { background-image: url("images/parallax-02-gatefold.jpg"); }
+.parallax-section-image.discography-parallax { background-image: url("images/parallax-05-discography.jpg"); }
+.parallax-section-image.merch-parallax       { background-image: url("images/parallax-03-merch.jpg"); }
+.parallax-section-image.story-parallax       { background-image: url("images/parallax-04-archive.jpg"); }
+
+/* =========================================================
+   THREE COLUMN
+========================================================= */
+.three-column-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 60px 5%;
+  flex-wrap: wrap;
+}
+
+.column {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+}
+
+.column img {
+  width: 100%;
+  max-width: 275px;
+  height: 275px;
+  border-radius: 40px;
+  object-fit: cover;
+  margin-bottom: 25px;
+}
+
+.column h2 {
+  font-family: var(--font-display);
+  font-size: 1.8em;
+}
+
+.column p {
+  line-height: 1.6;
+  max-width: 36ch;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+.section {
+  padding: 30px 10%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 55px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section.paper {
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.section.paper.reverse {
+  gap: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 3; /* sits above the parallax banners */
+}
+
+.section.paper img {
+  display: block;
+  width: 275px;
+  height: 275px;
+  margin: 0 auto;
+  border-radius: 40px;
+}
+
+/* Dog illustrations: same 275x275 box as the other section images, shown whole */
+.section.paper img.dog-illustration {
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.section.paper .section-content {
+  flex: 1;
+  max-width: 500px;
+  min-height: 275px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Scroll reveal: content starts hidden only when JS is running */
+.section.paper img,
+.section.paper .section-content {
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.js .section.paper:not(.visible) img,
+.js .section.paper:not(.visible) .section-content {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.section h2 {
+  font-family: var(--font-display);
+  font-size: 2.2em;
+  margin-bottom: 16px;
+  width: 100%;
+  text-align: center;
+}
+
+.section p {
+  line-height: 1.6;
+  text-align: justify;
+  width: 100%;
+  font-size: 0.95em;
+  max-width: 36ch; /* narrow reading column */
+  margin: 0 auto;
+}
+
+.section.reverse { flex-direction: row-reverse; }
+
+.section.paper  { background-color: var(--paper); }
+.section.white { background-color: var(--white); }
+
+/* =========================================================
+   SUBSECTIONS AND PHOTO GRID
+========================================================= */
+.subsection {
+  padding: 100px 10%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 55px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 3;
+}
+
+.subsection.white { background-color: var(--white); }
+
+.subsection.paper {
+  background-color: var(--paper);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.subsection h3 {
+  font-family: var(--font-display);
+  font-size: 2em;
+  margin-bottom: 40px;
+  width: 100%;
+  text-align: center;
+}
+
+.subsection-gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
+  width: 100%;
+}
+
+.photo-box {
+  display: block;
+  flex: 1 1 calc(33.333% - 24px);
+  max-width: calc(33.333% - 24px);
+  aspect-ratio: 1 / 1;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  color: inherit;
+  background-color: var(--white);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.subsection-gallery .photo-box {
+  flex: 0 1 calc(30% - 24px);
+  max-width: calc(30% - 24px);
+  aspect-ratio: 4 / 3;
+}
+
+.photo-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-box .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(224,109,60,0.12) 70%, rgba(243,227,195,0.9) 100%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.photo-box .overlay .caption-inner {
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 8px 10px;
+  border-radius: 8px;
+  transform: translateY(8px);
+  transition: transform 0.28s ease;
+}
+
+.photo-box:hover,
+.photo-box:focus-visible {
+  transform: scale(1.04);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+  outline: none;
+}
+
+.photo-box:hover .overlay,
+.photo-box:focus-visible .overlay { opacity: 1; }
+
+.photo-box:hover .overlay .caption-inner,
+.photo-box:focus-visible .overlay .caption-inner { transform: translateY(0); }
+
+/* On touch screens there is no hover, so keep the captions visible */
+@media (hover: none) {
+  .photo-box .overlay { opacity: 1; }
+  .photo-box .overlay .caption-inner { transform: none; }
+}
+
+/* =========================================================
+   FOOTER AND CONTACT FORM
+========================================================= */
+footer {
+  background-color: var(--paper);
+  padding: 40px 10%;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+footer img { height: auto; }
+
+footer small {
+  display: block;
+  margin-top: 10px;
+}
+
+.contact-section {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  box-sizing: border-box;
+}
+
+.contact-form { width: 100%; }
+
+.contact-intro > * + * { margin-top: 1rem; }
+
+.contact-title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+}
+
+.contact-description {
+  color: rgb(107 114 128);
+  max-width: 36ch;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: justify;
+}
+
+.form-group-container {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label { margin-bottom: 0.5rem; }
+
+.form-input,
+.form-textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.form-textarea {
+  height: auto;
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder { color: var(--ink); }
+
+.form-input:focus-visible,
+.form-textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   SPLASH
+========================================================= */
+#splash {
+  background-color: var(--paper);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  z-index: 9999;
+  transition: transform 0.7s ease-in-out;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#splash.is-leaving { transform: translateY(-100%); }
+
+#splash img {
+  width: 200px;
+  max-width: 65vw;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  opacity: 0;
+  transform-origin: center;
+  animation: splash-logo-bounce 1.35s cubic-bezier(0.2, 0.75, 0.25, 1) 0.15s forwards;
+}
+
+#splash .splash-enter {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(16px, 2.5vw, 21px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: splash-text-fade 0.65s ease 1.45s forwards;
+  user-select: none;
+}
+
+@keyframes splash-logo-bounce {
+  0%   { opacity: 0; transform: translateY(-24px) scale(0.4); }
+  62%  { opacity: 1; transform: translateY(0) scale(0.96); }
+  78%  { opacity: 1; transform: translateY(-5px) scale(1.025); }
+  90%  { opacity: 1; transform: translateY(0) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes splash-text-fade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash img,
+  #splash .splash-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  #splash { transition: none; }
+}
+
+/* =========================================================
+   TABLES
+========================================================= */
+.table-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 auto 25px auto;
+  box-sizing: border-box;
+}
+
+.grooming-table {
+  width: 100%;
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-family: inherit;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.grooming-table th {
+  background-color: var(--ink);
+  color: var(--white);
+  padding: 15px 20px;
+  text-align: left;
+  border: none;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.grooming-table td {
+  padding: 15px 20px;
+  border: 1px solid #ccc;
+  border-width: 0 1px 1px 0;
+  text-align: left;
+}
+
+.grooming-table td:first-child {
+  border-left-width: 1px;
+  font-weight: bold;
+}
+
+.grooming-table tbody tr:nth-child(odd)  { background-color: var(--paper); }
+.grooming-table tbody tr:nth-child(even) { background-color: var(--white); }
+
+/* =========================================================
+   MENU-STYLE TABLES
+   Price lists read like a café menu (name ........ price),
+   info lists are tidy label + text rows. No outer border.
+   (They stay real tables underneath for screen readers.)
+========================================================= */
+.table-container { overflow: visible; max-width: 860px; padding: 4px 22px 14px; }
+
+table.grooming-table.menu-table,
+table.grooming-table.menu-info {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  font-size: 1rem;
+}
+table.grooming-table.menu-table tbody,
+table.grooming-table.menu-info tbody { display: block; }
+table.grooming-table.menu-table td,
+table.grooming-table.menu-info td { display: block; padding: 0; border: 0; background: none; text-align: left; }
+
+/* thin dividers between items only */
+table.grooming-table.menu-table tbody tr,
+table.grooming-table.menu-info tbody tr {
+  background: none;
+  padding: 18px 0;
+  border-bottom: 1px solid #e6d4b0;
+}
+table.grooming-table.menu-table tbody tr:first-child,
+table.grooming-table.menu-info tbody tr:first-child { padding-top: 0; }
+table.grooming-table.menu-table tbody tr:last-child,
+table.grooming-table.menu-info tbody tr:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* ---- price lists ---- */
+table.grooming-table.menu-table tbody tr {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(16px, 1fr) auto;
+  grid-template-areas: "name dots price" "sub sub sub";
+  column-gap: 12px;
+  row-gap: 7px;
+  align-items: baseline;
+}
+table.grooming-table.menu-table tbody tr::before {
+  content: "";
+  grid-area: dots;
+  border-bottom: 3px dotted #c9b48a;
+  transform: translateY(-5px);
+}
+table.grooming-table.menu-table td.pm-name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.32rem;
+  line-height: 1.15;
+  color: var(--ink-deep);
+}
+table.grooming-table.menu-table td.pm-price {
+  grid-area: price;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.45rem;
+  color: var(--ink-deep);
+  white-space: nowrap;
+}
+table.grooming-table.menu-table td.pm-price.txt {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-style: italic;
+  white-space: normal;
+  text-align: right;
+  max-width: 190px;
+}
+table.grooming-table.menu-table td.pm-sub { grid-area: sub; line-height: 1.55; color: #4a5a68; max-width: 66ch; }
+.pm-tag {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-deep);
+}
+
+/* ---- info lists ---- */
+table.grooming-table.menu-info tbody tr {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 6px 28px;
+  align-items: baseline;
+}
+table.grooming-table.menu-info td.mi-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--ink-deep);
+}
+.mi-em { margin-right: 8px; }
+table.grooming-table.menu-info td.mi-text { line-height: 1.6; color: #4a5a68; }
+
+/* sub-heading row inside a list (e.g. "Includes") */
+table.grooming-table.menu-info tbody tr.menu-sub { display: block; border-bottom: 0; padding: 30px 0 6px; }
+table.grooming-table.menu-info tbody tr.menu-sub td {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+@media (max-width: 680px) {
+  .table-container { padding: 4px 14px 12px; }
+  table.grooming-table.menu-table td.pm-name { font-size: 1.15rem; }
+  table.grooming-table.menu-table td.pm-price { font-size: 1.2rem; }
+  table.grooming-table.menu-table td.pm-price.txt { font-size: 0.95rem; max-width: 150px; }
+  table.grooming-table.menu-info tbody tr { grid-template-columns: 1fr; gap: 4px; }
+}
+
+
+
+
+/* =========================================================
+   REVIEWS
+========================================================= */
+.reviews-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 40px;
+  width: 100%;
+}
+
+.review-card {
+  flex: 1 1 calc(45% - 24px);
+  max-width: calc(45% - 24px);
+  background-color: var(--paper);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.review-card p {
+  max-width: 36ch;
+  margin: 12px 0;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.review-card .review-author {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* =========================================================
+   BUTTONS AND SHARED PIECES
+========================================================= */
+
+/* Featured shop items on the home page */
+.shop-featured { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 980px; margin: 8px auto 26px; padding: 0 16px; }
+.shop-featured a.sf-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e6d4b0; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 18px rgba(34,49,63,.12); transition: transform .15s ease, box-shadow .15s ease; }
+.shop-featured a.sf-card:hover, .shop-featured a.sf-card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(34,49,63,.22); outline: none; }
+.sf-img { aspect-ratio: 4 / 3; background: #f3e3c3; display: flex; align-items: center; justify-content: center; font-size: 54px; overflow: hidden; }
+.sf-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sf-body { padding: 12px 14px 16px; text-align: left; }
+.sf-name { margin: 0 0 4px; font-weight: 700; font-size: 16px; color: #142029; line-height: 1.25; }
+.sf-price { margin: 0; font-weight: 700; color: #e06d3c; }
+@media (max-width: 700px) { .shop-featured { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+.call-button {
+  display: inline-block;
+  box-sizing: border-box;
+  background-color: var(--ink);
+  color: var(--white);
+  padding: 15px 25px;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  border: 0;
+  border-radius: 8px;
+  margin: 20px 0;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.call-button:hover {
+  background-color: #142029;
+  color: var(--white);
+  transform: scale(1.05);
+}
+
+.call-button:focus-visible { outline: 3px solid rgba(224, 109, 60, 0.35); outline-offset: 2px; }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.button-row .call-button { margin: 0; }
+
+.centered-content {
+  text-align: center;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.centered-content p {
+  max-width: 132ch;
+  text-align: justify;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.paw-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 30px auto;
+  font-weight: bold;
+  font-size: 30px;
+  text-align: center;
+}
+
+.paw-header i { margin: 0 12px; }
+.paw-header i:first-child { transform: scaleX(-1); }
+
+.hover-enlarge { transition: transform 0.3s ease; }
+.hover-enlarge:hover { transform: scale(1.1); }
+
+.full-width-content {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   PHONES AND SMALL TABLETS
+========================================================= */
+@media (max-width: 900px) {
+  .photo-box,
+  .subsection-gallery .photo-box {
+    flex: 1 1 calc(50% - 24px);
+    max-width: calc(50% - 24px);
+  }
+}
+
+@media (max-width: 768px) {
+  :root { --header-h: 80px; }
+
+  header { padding: 0 20px; }
+  header img { height: 25px; }
+  .social-container { gap: 10px; }
+  .legal-bar { padding: 0 14px; gap: 10px; }
+  .legal-text { font-size: 0.7rem; }
+  .social-container a { font-size: 1.15rem; }
+
+  .parallax { min-height: 20vh; }
+
+  .parallax-text {
+    gap: 10px;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  .hero-copy {
+    flex: 0 1 auto;
+    font-size: 1.5rem;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+
+  .parallax-banner,
+  .parallax-section { height: 200px; }
+
+  .ticker-tape-container { padding: 12px 0; }
+
+  .three-column-section {
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 20px;
+    margin-top: 30px;
+  }
+
+  .section {
+    gap: 30px;
+    padding: 40px 20px;
+  }
+
+  .section.white,
+  .section.paper,
+  .section.paper.reverse { flex-direction: column; }
+
+  .section.paper img {
+    width: 100%;
+    max-width: 250px;
+    height: 250px;
+  }
+
+  .section h2 { font-size: 1.8rem; }
+  .column h2 { font-size: 1.5rem; }
+
+  .subsection { padding: 60px 20px; }
+  .subsection h3 { font-size: 1.6rem; margin-bottom: 30px; }
+
+  .call-button {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 15px auto;
+  }
+
+  .button-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .button-row .call-button { margin: 0; }
+
+  .paw-header { font-size: 1.5rem; flex-wrap: wrap; }
+  .paw-header i { margin: 0 8px; }
+
+  .grooming-table { font-size: 0.9rem; min-width: 600px; }
+  .grooming-table td,
+  .grooming-table th { padding: 12px 15px; }
+  .table-container { margin: 0 auto 20px auto; }
+
+  .reviews-container { gap: 20px; margin-top: 30px; }
+  .review-card { flex: 1 1 100%; max-width: 100%; }
+
+  footer { overflow-x: hidden; }
+
+  .contact-section {
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  .form-group-container { gap: 0.75rem; }
+}
+/* =========================================================
+   STORE ADDITIONS (Easy Does It club)
+========================================================= */
+.section.paper img { object-fit: cover; }
+.buy-link { display:inline-block; margin-top:8px; padding:7px 16px; border-radius:999px; border:2px solid var(--ink); color:var(--ink); font-weight:700; font-size:.9rem; text-decoration:none; transition:background-color .2s, color .2s; }
+.buy-link:hover, .buy-link:focus-visible { background:var(--ink); color:var(--white); outline:none; }
+.sf-tag { display:inline-block; margin:0 0 6px; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+.sf-buy { margin:8px 0 0; font-weight:700; font-size:.9rem; color:var(--ink); text-decoration:underline; }
+.shop-featured.tall .sf-img { aspect-ratio: 4 / 5; }
+.tracklist { max-width:860px; margin:0 auto 20px; padding:0 22px; text-align:left; }
+.tracklist summary { cursor:pointer; font-family:var(--font-display); font-size:1.1rem; color:var(--ink-deep); }
+.tracklist ol { columns:2; column-gap:40px; line-height:1.8; margin:12px 0 0; }
+@media (max-width:600px){ .tracklist ol { columns:1; } }
+.embed-box { max-width:860px; margin:10px auto 30px; min-height:220px; border:2px dashed var(--ink); border-radius:16px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; box-sizing:border-box; font-weight:700; }
+.embed-box iframe { width:100%; border:0; min-height:470px; }
+.store-note { position:fixed; left:50%; bottom:64px; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:3000; background:var(--ink); color:var(--white); padding:12px 20px; border-radius:12px; font-weight:600; max-width:90vw; text-align:center; transition:opacity .3s, transform .3s; }
+figure.photo-box { margin: 0; }
+.store-note.show { opacity:1; transform:translate(-50%,0); }
+
+</style>
+<link rel="stylesheet" href="mobile_css.css">
+<noscript><style>#splash { display: none; } #mainContent[hidden] { display: block; }</style></noscript>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash" role="button" tabindex="0" aria-label="Click to enter the Easy Does It club">
+  <img src="images/splash-logo.jpg" alt="The Easy Does It club logo" fetchpriority="high">
+  <p class="splash-enter">Click to Enter</p>
+</div>
+
+<!-- MAIN -->
+<div id="mainContent" hidden>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <a href="#" aria-label="The Easy Does It club, back to top"><img src="images/logo.jpg" alt="The Easy Does It club"></a>
+
+  <div class="header-right">
+  <a href="#" class="account-link" data-bandcamp-home target="_blank" rel="noopener" aria-label="Open our Bandcamp"><i class="fab fa-bandcamp" aria-hidden="true"></i><span>Bandcamp</span></a>
+  <div class="menu">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="menu-panel" id="menuPanel" aria-label="Main">
+      <a href="#records">New Release</a>
+      <a href="#formats">Vinyl, Cassette &amp; CD</a>
+      <a href="#discography">Discography</a>
+      <a href="#merch">Merch</a>
+      <a href="#story">The Story</a>
+      <a href="#listen">Listen</a>
+      <a href="#shipping">Shipping &amp; FAQ</a>
+      <a href="#contact">Get in Touch</a>
+    </nav>
+  </div>
+  </div>
+</header>
+
+<!-- TICKER TAPE: the text is repeated so the loop is seamless -->
+<div class="ticker-tape-container">
+  <div class="ticker-tape">
+    <div class="ticker-content">
+      <span class="ticker-text">Remastered gatefold vinyl with lyric &amp; photo books &nbsp;•&nbsp; First-ever cassettes &nbsp;•&nbsp; CDs &nbsp;•&nbsp; Tees, stickers &amp; posters &nbsp;•&nbsp; Every item made to order &nbsp;•&nbsp; Questions? Email: <a href="mailto:mgilbert1983@gmail.com" class="ticker-email">mgilbert1983@gmail.com</a> &nbsp;•&nbsp;&nbsp;</span>
+      <span class="ticker-text" aria-hidden="true">Remastered gatefold vinyl with lyric &amp; photo books &nbsp;•&nbsp; First-ever cassettes &nbsp;•&nbsp; CDs &nbsp;•&nbsp; Tees, stickers &amp; posters &nbsp;•&nbsp; Every item made to order &nbsp;•&nbsp; Questions? Email: <a href="mailto:mgilbert1983@gmail.com" class="ticker-email" tabindex="-1">mgilbert1983@gmail.com</a> &nbsp;•&nbsp;&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- HERO (image: images/hero-banner.jpg) -->
+<div class="parallax">
+  <div class="parallax-text">
+    <h1 class="hero-copy">The Easy Does It club</h1>
+  </div>
+</div>
+
+<!-- NEW RELEASE -->
+<section class="section paper" id="records">
+  <img src="images/album-01-cover.jpg" alt="Album One Title cover" width="275" height="275" decoding="async">
+  <div class="section-content">
+    <h2>First time on wax &amp; tape</h2>
+    <p>Album One Title, remastered and pressed for the first time as a deluxe gatefold LP with a bound lyric &amp; photo book, plus the first-ever cassette edition and a new CD. Replace this paragraph with the story of the record.</p>
+  </div>
+</section>
+
+<!-- Parallax banner: main (images/parallax-02-gatefold.jpg) -->
+<div class="parallax-banner">
+  <div class="parallax-banner-image main-banner"></div>
+</div>
+
+<!-- Three columns: the formats -->
+<section class="three-column-section">
+  <div class="column">
+    <img src="images/album-01-vinyl.jpg" alt="" loading="lazy" decoding="async">
+    <h2>Gatefold Vinyl</h2>
+    <p>Deluxe gatefold jacket with lyric and photo booklets. Remastered audio, never before on vinyl.</p>
+  </div>
+
+  <div class="column">
+    <img src="images/album-01-cassette.jpg" alt="" loading="lazy" decoding="async">
+    <h2>Cassette</h2>
+    <p>The first time these songs have been on tape, with a fold-out J-card.</p>
+  </div>
+
+  <div class="column">
+    <img src="images/album-01-cd.jpg" alt="" loading="lazy" decoding="async">
+    <h2>CD</h2>
+    <p>The remastered album on disc, with a full booklet.</p>
+  </div>
+
+  <div class="centered-content">
+    <div class="button-row">
+      <a href="#formats" class="call-button">Shop the Record</a>
+      <a href="#merch" class="call-button">Shop Merch</a>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS & PRICES -->
+<section class="section white" id="formats">
+  <div class="full-width-content">
+    <div class="paw-header">
+      <i class="fa-solid fa-record-vinyl" aria-hidden="true"></i>
+      Album One Title — Formats
+      <i class="fa-solid fa-record-vinyl" aria-hidden="true"></i>
+    </div>
+
+    <div class="table-container">
+      <table class="grooming-table menu-table" role="table">
+        <tbody role="rowgroup">
+        <tr role="row"><td role="cell" class="pm-name">Deluxe Gatefold LP</td><td role="cell" class="pm-price">$40</td><td role="cell" class="pm-sub"><span class="pm-tag">Made to order</span> Gatefold jacket, lyric &amp; photo booklets, remastered audio.<br><a class="buy-link" data-product="album-01-vinyl" href="#" target="_blank" rel="noopener">Buy vinyl</a></td></tr>
+        <tr role="row"><td role="cell" class="pm-name">Cassette</td><td role="cell" class="pm-price">$15</td><td role="cell" class="pm-sub"><span class="pm-tag">First-ever tape</span> Fold-out J-card, download code included.<br><a class="buy-link" data-product="album-01-cassette" href="#" target="_blank" rel="noopener">Buy cassette</a></td></tr>
+        <tr role="row"><td role="cell" class="pm-name">CD</td><td role="cell" class="pm-price">$15</td><td role="cell" class="pm-sub"><span class="pm-tag">Remastered</span> Jewel case or digipak with booklet.<br><a class="buy-link" data-product="album-01-cd" href="#" target="_blank" rel="noopener">Buy CD</a></td></tr>
+        <tr role="row"><td role="cell" class="pm-name">Digital Album</td><td role="cell" class="pm-price">$8</td><td role="cell" class="pm-sub"><span class="pm-tag">Instant</span> Remastered download in MP3, FLAC and more.<br><a class="buy-link" data-product="album-01-digital" href="#" target="_blank" rel="noopener">Buy download</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="tracklist">
+      <summary>Tracklist</summary>
+      <ol>
+        <li>Track one</li><li>Track two</li><li>Track three</li><li>Track four</li><li>Track five</li>
+        <li>Track six</li><li>Track seven</li><li>Track eight</li><li>Track nine</li><li>Track ten</li>
+      </ol>
+    </details>
+
+    <div class="subsection-gallery">
+      <figure class="photo-box" tabindex="0"><img src="images/album-01-gatefold-open.jpg" alt="Gatefold sleeve opened" loading="lazy"><div class="overlay"><div class="caption-inner">Inside the gatefold</div></div></figure>
+      <figure class="photo-box" tabindex="0"><img src="images/album-01-lyric-book.jpg" alt="Lyric and photo book" loading="lazy"><div class="overlay"><div class="caption-inner">Lyric &amp; photo book</div></div></figure>
+      <figure class="photo-box" tabindex="0"><img src="images/album-01-vinyl.jpg" alt="The record" loading="lazy"><div class="overlay"><div class="caption-inner">The record</div></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOGRAPHY -->
+<section class="section paper reverse" id="discography">
+  <img src="images/album-02-cover.jpg" alt="Album Two Title cover" width="275" height="275" loading="lazy" decoding="async">
+  <div class="section-content">
+    <h2>Discography</h2>
+    <p>Every album, remastered and back in print. Pick your format. Replace this paragraph with a short note about the catalogue.</p>
+  </div>
+</section>
+
+<div class="parallax-section">
+  <div class="parallax-section-image discography-parallax"></div>
+</div>
+
+<div class="subsection white">
+  <div class="shop-featured" aria-label="Albums">
+    <a class="sf-card" href="#formats"><div class="sf-img"><img src="images/album-01-cover.jpg" alt="Album One Title" loading="lazy"></div><div class="sf-body"><p class="sf-tag">New</p><p class="sf-name">Album One Title</p><p class="sf-price">From $8</p><p class="sf-buy">See formats</p></div></a>
+    <a class="sf-card" data-product="album-02-vinyl" href="#" target="_blank" rel="noopener"><div class="sf-img"><img src="images/album-02-cover.jpg" alt="Album Two Title" loading="lazy"></div><div class="sf-body"><p class="sf-tag">LP · CD</p><p class="sf-name">Album Two Title</p><p class="sf-price">$40</p><p class="sf-buy">Buy</p></div></a>
+    <a class="sf-card" data-product="album-03-vinyl" href="#" target="_blank" rel="noopener"><div class="sf-img"><img src="images/album-03-cover.jpg" alt="Album Three Title" loading="lazy"></div><div class="sf-body"><p class="sf-tag">Coming soon</p><p class="sf-name">Album Three Title</p><p class="sf-price">$40</p><p class="sf-buy">Pre-order</p></div></a>
+  </div>
+</div>
+
+<!-- MERCH -->
+<section class="section paper" id="merch">
+  <img src="images/merch-tshirt-01.jpg" alt="Easy Does It club t-shirt" width="275" height="275" loading="lazy" decoding="async">
+  <div class="section-content">
+    <h2>Merch</h2>
+    <p>T-shirts, stickers and posters, each one printed when you order it, so nothing goes to waste. Merch ships separately from records.</p>
+  </div>
+</section>
+
+<div class="parallax-section">
+  <div class="parallax-section-image merch-parallax"></div>
+</div>
+
+<div class="subsection white">
+  <div class="shop-featured tall" aria-label="Merch">
+    <a class="sf-card" data-product="tshirt-01" href="#" target="_blank" rel="noopener"><div class="sf-img"><img src="images/merch-tshirt-01.jpg" alt="T-shirt, design one" loading="lazy"></div><div class="sf-body"><p class="sf-name">Tee — Design One</p><p class="sf-price">$30</p><p class="sf-buy">Buy</p></div></a>
+    <a class="sf-card" data-product="tshirt-02" href="#" target="_blank" rel="noopener"><div class="sf-img"><img src="images/merch-tshirt-02.jpg" alt="T-shirt, design two" loading="lazy"></div><div class="sf-body"><p class="sf-name">Tee — Design Two</p><p class="sf-price">$30</p><p class="sf-buy">Buy</p></div></a>
+    <a class="sf-card" data-product="sticker-pack" href="#" target="_blank" rel="noopener"><div class="sf-img"><img src="images/merch-sticker-pack.jpg" alt="Sticker pack" loading="lazy"></div><div class="sf-body"><p class="sf-name">Sticker Pack</p><p class="sf-price">$8</p><p class="sf-buy">Buy</p></div></a>
+    <a class="sf-card" data-product="poster-01" href="#" target="_blank" rel="noopener"><div class="sf-img"><img src="images/merch-poster-01.jpg" alt="Poster, album one" loading="lazy"></div><div class="sf-body"><p class="sf-name">Poster — Album One</p><p class="sf-price">$25</p><p class="sf-buy">Buy</p></div></a>
+    <a class="sf-card" data-product="poster-02" href="#" target="_blank" rel="noopener"><div class="sf-img"><img src="images/merch-poster-02.jpg" alt="Poster, tour" loading="lazy"></div><div class="sf-body"><p class="sf-name">Poster — Tour</p><p class="sf-price">$25</p><p class="sf-buy">Buy</p></div></a>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="section paper reverse" id="story">
+  <img src="images/about-portrait.jpg" alt="Portrait" width="275" height="275" loading="lazy" decoding="async">
+  <div class="section-content">
+    <h2>The Story</h2>
+    <p>Write a few lines about the music, how these records were made, and why they're finally coming out on vinyl and cassette. Mention the remastering and who designed the gatefold and booklets.</p>
+  </div>
+</section>
+
+<div class="parallax-section">
+  <div class="parallax-section-image story-parallax"></div>
+</div>
+
+<!-- LISTEN + FAQ -->
+<section class="section white" id="listen">
+  <div class="full-width-content">
+    <div class="paw-header">
+      <i class="fa-solid fa-headphones" aria-hidden="true"></i>
+      Listen
+      <i class="fa-solid fa-headphones" aria-hidden="true"></i>
+    </div>
+    <!-- Bandcamp: open your album > Share/Embed > Embed this album > choose "Large" > copy the <iframe> and paste it inside this box, replacing the text. -->
+    <div class="embed-box">Paste your Bandcamp album player here. It plays the album and has a Buy button built in.</div>
+
+    <div class="paw-header" id="shipping">
+      <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+      Shipping &amp; FAQ
+      <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+    </div>
+
+    <div class="table-container">
+      <table class="grooming-table menu-info" role="table">
+        <tbody role="rowgroup">
+        <tr role="row"><td role="cell" class="mi-label"><span class="mi-em" aria-hidden="true">💿</span>When will it ship?</td><td role="cell" class="mi-text">Everything is made to order. Vinyl takes about 2–3 weeks, CDs and cassettes about 1–2 weeks, and merch about 1 week before it ships. You'll get tracking by email.</td></tr>
+        <tr role="row"><td role="cell" class="mi-label"><span class="mi-em" aria-hidden="true">📦</span>More than one box?</td><td role="cell" class="mi-text">Records, tapes and merch are made by different specialist producers, so each part ships on its own as soon as it's ready.</td></tr>
+        <tr role="row"><td role="cell" class="mi-label"><span class="mi-em" aria-hidden="true">💳</span>How do I pay?</td><td role="cell" class="mi-text">Checkout is handled securely by Bandcamp, or by our vinyl partner for records. Shipping is calculated at checkout. Customs fees may apply outside your country.</td></tr>
+        <tr role="row"><td role="cell" class="mi-label"><span class="mi-em" aria-hidden="true">🎧</span>Is it remastered?</td><td role="cell" class="mi-text">Yes. Every release here is newly remastered. Add details about the mastering engineer or source tapes.</td></tr>
+        <tr role="row"><td role="cell" class="mi-label"><span class="mi-em" aria-hidden="true">🛟</span>Damaged item?</td><td role="cell" class="mi-text">Email a photo within 14 days and we'll make it right.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div>
+    <section class="contact-section">
+      <div class="contact-intro">
+        <div class="paw-header">
+          <i class="fa-solid fa-music" aria-hidden="true"></i>
+          Get in Touch
+          <i class="fa-solid fa-music" aria-hidden="true"></i>
+        </div>
+        <p class="contact-description">Questions about an order, wholesale or press? Send a message and we'll get back to you.</p>
+      </div>
+
+      <!-- Delivery: FormSubmit AJAX. The first message sent triggers an activation email to this address; click it once. -->
+      <form id="contact-form" class="contact-form" action="https://formsubmit.co/ajax/mgilbert1983@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from the Easy Does It club website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0" aria-hidden="true">
+
+        <div class="form-group-container">
+          <div class="form-group">
+            <label for="name" class="form-label">Name</label>
+            <input id="name" name="name" class="form-input" placeholder="Your name" type="text" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" name="email" class="form-input" placeholder="Your email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="Your message" required></textarea>
+          </div>
+        </div>
+
+        <div class="centered-content">
+          <button type="submit" class="call-button">Send Message</button>
+        </div>
+        <p id="contact-status" class="contact-description" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <img src="images/logo.jpg" alt="The Easy Does It club" width="200" loading="lazy" decoding="async" class="hover-enlarge">
+    <small>© <span id="year">2026</span> <b>The Easy Does It club</b> - All Rights Reserved.</small>
+  </div>
+</footer>
+
+<!-- Legal bar: slides up after the visitor scrolls. Social links live here (replace each # with your profile). -->
+<div class="legal-bar" id="legalBar">
+  <p class="legal-text">&copy; 2026, The Easy Does It club, all rights reserved.</p>
+  <div class="social-container">
+    <a href="#" data-bandcamp-home target="_blank" rel="noopener" aria-label="Bandcamp"><i class="fab fa-bandcamp"></i></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+</div>
+
+</div>
+
+<div class="mail-help" id="mailHelp" role="status" hidden>
+  <p><strong>Didn't an email window open?</strong><br>No problem. Email us at <strong>mgilbert1983@gmail.com</strong>.</p>
+  <div class="mail-help-actions">
+    <a class="mail-help-btn" id="mailHelpGmail" href="#" target="_blank" rel="noopener">Open Gmail</a>
+    <button type="button" id="mailHelpCopy">Copy address</button>
+    <button type="button" class="alt" id="mailHelpClose">Close</button>
+  </div>
+</div>
+
+<div class="store-note" id="storeNote" role="status" aria-live="polite"></div>
+<script>
+
+/* =========================================================
+   STORE LINKS — edit these.
+   BANDCAMP: your Bandcamp home page.
+   CHECKOUT: one link per item. Use the Bandcamp page for an item
+   sold on Bandcamp, or the elasticStage store page for vinyl/CD
+   sold through elasticStage. Leave "" until the item is live.
+========================================================= */
+var BANDCAMP = "https://yourname.bandcamp.com";
+var CHECKOUT = {
+  "album-01-vinyl":    "",   // elasticStage store page
+  "album-01-cd":       "",   // elasticStage store page
+  "album-01-cassette": "",   // Bandcamp
+  "album-01-digital":  "",   // Bandcamp
+  "album-02-vinyl":    "",
+  "album-03-vinyl":    "",
+  "tshirt-01":         "",   // Bandcamp (fill from Gelato)
+  "tshirt-02":         "",
+  "sticker-pack":      "",
+  "poster-01":         "",
+  "poster-02":         ""
+};
+var EMAIL = "mgilbert1983@gmail.com";
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var main = document.getElementById('main');
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Splash ----------
+     The page is revealed straight away and the splash slides off the top,
+     so there is no blank frame. Skipped only when the link already
+     points at a section (#merch etc.). */
+  var splash = document.getElementById('splash');
+  var content = document.getElementById('mainContent');
+  var SEEN = 'edicSplashSeen';
+
+  function jumpToHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    try {
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({ behavior: 'instant' });
+    } catch (e) { /* ignore malformed hashes */ }
+  }
+
+  function enter() {
+    if (!splash || splash.classList.contains('is-leaving')) return;
+    try { sessionStorage.setItem(SEEN, '1'); } catch (e) {}
+    content.hidden = false;
+    splash.classList.add('is-leaving');
+    var done = false;
+    function remove() { if (!done) { done = true; splash.remove(); } }
+    splash.addEventListener('transitionend', remove);
+    setTimeout(remove, reducedMotion.matches ? 0 : 900);
+    if (main) main.focus({ preventScroll: true });
+  }
+
+  /* The splash shows on every visit to the home page. It is skipped only when the link
+     points at a section (#merch, #formats ...). */
+  if (splash) {
+    if (location.hash.length > 1) {
+      content.hidden = false;
+      splash.remove();
+      jumpToHash();
+    } else {
+      splash.addEventListener('click', enter);
+      splash.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); }
+      });
+    }
+  } else {
+    content.hidden = false;
+  }
+
+  /* ---------- Header menu ---------- */
+  var toggle = document.getElementById('menuToggle');
+  var panel = document.getElementById('menuPanel');
+  if (toggle && panel) {
+    var setOpen = function (open) {
+      panel.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!panel.classList.contains('open'));
+    });
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!panel.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  }
+
+  /* ---------- Scroll reveal for the pink sections ---------- */
+  var sections = [].slice.call(document.querySelectorAll('.section'));
+  if ('IntersectionObserver' in window) {
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -80px 0px' });
+    sections.forEach(function (s) { revealer.observe(s); });
+  } else {
+    sections.forEach(function (s) { s.classList.add('visible'); });
+  }
+
+  /* ---------- Gentle parallax on the banner photos ----------
+     Desktop only, and off when the visitor prefers reduced motion. */
+  var layers = [].slice.call(document.querySelectorAll('.parallax-banner, .parallax-section')).map(function (box) {
+    return { box: box, img: box.firstElementChild };
+  });
+  var wide = window.matchMedia('(min-width: 769px)');
+  var queued = false;
+
+  function paint() {
+    queued = false;
+    var vh = window.innerHeight;
+    layers.forEach(function (l) {
+      var r = l.box.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var max = r.height * 0.15;
+      var y = (r.top + r.height / 2 - vh / 2) * -0.1;
+      y = Math.max(-max, Math.min(max, y));
+      l.img.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+    });
+  }
+
+  function queuePaint() {
+    if (!queued) { queued = true; requestAnimationFrame(paint); }
+  }
+
+  function syncParallax() {
+    var on = wide.matches && !reducedMotion.matches;
+    root.classList.toggle('parallax-on', on);
+    if (on) {
+      paint();
+    } else {
+      layers.forEach(function (l) { l.img.style.transform = ''; });
+    }
+  }
+
+  window.addEventListener('scroll', function () { if (root.classList.contains('parallax-on')) queuePaint(); }, { passive: true });
+  window.addEventListener('resize', function () { if (root.classList.contains('parallax-on')) queuePaint(); });
+  [wide, reducedMotion].forEach(function (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', syncParallax);
+    else if (mq.addListener) mq.addListener(syncParallax);
+  });
+  syncParallax();
+
+  /* ---------- Hero background: slides down the tall image as you scroll ----------
+     HERO_FROM / HERO_TO are how far down the image (0-100%) the view sits at the top of the page
+     and once the banner has scrolled away. Change them to favour a different part of the picture. */
+  var hero = document.querySelector('.parallax');
+  var HERO_FROM = 25, HERO_TO = 85;
+  var heroQueued = false;
+
+  function heroPaint() {
+    heroQueued = false;
+    if (!hero) return;
+    if (reducedMotion.matches) { hero.style.backgroundPosition = ''; return; }
+    var rect = hero.getBoundingClientRect();
+    var end = rect.top + window.pageYOffset + rect.height;
+    var p = end > 0 ? Math.max(0, Math.min(1, window.pageYOffset / end)) : 0;
+    hero.style.backgroundPosition = 'center ' + (HERO_FROM + (HERO_TO - HERO_FROM) * p).toFixed(1) + '%';
+  }
+
+  function queueHero() {
+    if (!heroQueued) { heroQueued = true; requestAnimationFrame(heroPaint); }
+  }
+
+  window.addEventListener('scroll', queueHero, { passive: true });
+  window.addEventListener('resize', queueHero);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', heroPaint);
+  else if (reducedMotion.addListener) reducedMotion.addListener(heroPaint);
+  heroPaint();
+
+  /* ---------- Ticker email: open the visitor's email app with a ready subject.
+     If nothing opens (no email app set up), show Gmail / copy options instead. ---------- */
+  (function () {
+    var ADDRESS = EMAIL;
+    var SUBJECT = "Question from the Easy Does It club website";
+    var BODY = "Hi,\r\n\r\n";
+    var help = document.getElementById('mailHelp');
+    if (!help) return;
+    var gmail = document.getElementById('mailHelpGmail');
+    var copyBtn = document.getElementById('mailHelpCopy');
+    var hideTimer = null;
+    gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(ADDRESS) +
+                 '&su=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(BODY);
+
+    function hide() { help.hidden = true; clearTimeout(hideTimer); }
+    function show() { help.hidden = false; copyBtn.textContent = 'Copy address'; clearTimeout(hideTimer); hideTimer = setTimeout(hide, 20000); }
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest ? e.target.closest('.ticker-email') : null;
+      if (!link) return;
+      e.preventDefault();
+      var left = false;
+      function onLeave() { left = true; }
+      window.addEventListener('blur', onLeave, { once: true });
+      document.addEventListener('visibilitychange', onLeave, { once: true });
+      window.location.href = 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(BODY);
+      setTimeout(function () {
+        window.removeEventListener('blur', onLeave);
+        document.removeEventListener('visibilitychange', onLeave);
+        if (!left) show();
+      }, 1200);
+    });
+
+    document.getElementById('mailHelpClose').addEventListener('click', hide);
+    copyBtn.addEventListener('click', function () {
+      function done() { copyBtn.textContent = 'Copied!'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ADDRESS).then(done, function () { window.prompt('Copy this address:', ADDRESS); });
+      } else { window.prompt('Copy this address:', ADDRESS); }
+    });
+  })();
+  /* ---------- Legal bar: appears only after the visitor scrolls ---------- */
+  (function () {
+    var bar = document.getElementById('legalBar'); if (!bar) return;
+    var ticking = false;
+    function check() { ticking = false; bar.classList.toggle('show', (window.pageYOffset || document.documentElement.scrollTop) > 120); }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+    check();
+  })();
+
+  /* ---------- Store links ---------- */
+  (function () {
+    var note = document.getElementById('storeNote'), t = null;
+    function say(msg) { note.textContent = msg; note.classList.add('show'); clearTimeout(t); t = setTimeout(function () { note.classList.remove('show'); }, 2600); }
+    [].slice.call(document.querySelectorAll('[data-product]')).forEach(function (a) {
+      var url = CHECKOUT[a.getAttribute('data-product')];
+      if (url) { a.href = url; }
+      else { a.addEventListener('click', function (e) { e.preventDefault(); say('This item is not on sale yet. Check back soon!'); }); }
+    });
+    [].slice.call(document.querySelectorAll('[data-bandcamp-home]')).forEach(function (a) { a.href = BANDCAMP; });
+  })();
+
+  /* ---------- Footer year ---------- */
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+  /* ---------- Contact form (FormSubmit AJAX; address comes from the form's action) ---------- */
+  var form = document.getElementById('contact-form');
+  if (form) {
+    var ENDPOINT = form.getAttribute('action');
+    var status = document.getElementById('contact-status');
+    var button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var label = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      status.textContent = '';
+      try {
+        var response = await fetch(ENDPOINT, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' },
+          signal: (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(25000) : undefined
+        });
+        var data = null;
+        try { data = await response.json(); } catch (err) { /* non-JSON reply */ }
+        if (!response.ok || !data || String(data.success) !== 'true') {
+          console.error('Contact submission rejected:', response.status, data);
+          throw new Error('rejected');
+        }
+        status.textContent = "Thank you. Your message has been sent and we'll get back to you soon.";
+        form.reset();
+      } catch (err) {
+        console.error('Contact submission failed:', err);
+        status.textContent = 'Your message may not have been sent. Your text is still here. Please try again, or email ' + EMAIL + '.';
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

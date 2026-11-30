@@ -1,0 +1,36 @@
+SWAP-OUT GUIDE — keep the same file names and your new art drops straight in.
+
+PARALLAX BANNERS (wide, 2400px+ recommended)
+  hero-banner.jpg            2400x1400  top of page (hero)
+  parallax-02-gatefold.jpg   2400x1200  after featured release
+  parallax-03-merch.jpg      2400x1200  before merch
+  parallax-04-archive.jpg    2400x1200  before story
+  parallax-05-discography.jpg 2400x1200 before the album cards
+  (Keep the important part of each photo near the centre — the edges get cropped on phones.)
+
+BRAND
+  logo.jpg                   900x300    header (PNG with transparency works too; update the src)
+  og-share.jpg               1200x630   preview image when the link is shared
+  splash-logo.jpg            800x800    the Click to Enter screen
+  favicon.jpg                512x512    browser tab icon
+
+ALBUM 01 (featured)
+  album-01-cover.jpg         1400x1400
+  album-01-gatefold-open.jpg 2400x1200
+  album-01-lyric-book.jpg    1400x1400
+  album-01-vinyl.jpg         1400x1400
+  album-01-cassette.jpg      1400x1400
+  album-01-cd.jpg            1400x1400
+
+OTHER ALBUMS
+  album-02-cover.jpg, album-03-cover.jpg   1400x1400
+
+MERCH (export mockups from Gelato, 4:5)
+  merch-tshirt-01.jpg, merch-tshirt-02.jpg, merch-sticker-pack.jpg,
+  merch-poster-01.jpg, merch-poster-02.jpg  1200x1500
+
+ABOUT
+  about-portrait.jpg         1200x1500
+
+STORE LINKS: open index.html, find "STORE LINKS" near the bottom. Put your Bandcamp address in BANDCAMP, then paste each item's Bandcamp or elasticStage page URL into CHECKOUT.
+PARALLAX DEPTH: in index.html, the 0.1 inside paint() — raise for more depth.
